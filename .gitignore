@@ -1,2 +1,8 @@
 node_modules
 dist
+*.log
+.env*
+
+# Local source files, not used by the app
+*.zip
+/Vector Trong Dong Drum.png

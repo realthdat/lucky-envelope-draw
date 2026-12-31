@@ -12,7 +12,7 @@ npm run build    # gộp tất cả vào dist/index.html
 | File | Nội dung |
 | --- | --- |
 | `src/main.js` | Khung nhìn, luồng hái lộc. Số bao: `TOTAL`, mệnh giá: `MONEY` |
-| `src/scene.js` | Trời, cây đào, pháo hoa |
+| `src/scene.js` | Trời, mặt trăng, mặt trời, cây đào và cây mai, pháo hoa |
 | `src/backdrop.js` | Núi và ngôi đình |
 | `src/meadow.js` | Đồng cỏ, đom đóm |
 | `src/emblem.js` | Biểu tượng 2027 đầu dê, vẽ bằng nét cọ |
@@ -23,14 +23,14 @@ npm run build    # gộp tất cả vào dist/index.html
 | `src/shapes.js` | Các hàm nặn khối dùng chung cho người và bếp |
 | `src/decor.js` | Đồ trang trí: liễn, đèn nháy, pháo, đồng xu, hạc giấy, bánh chưng |
 | `src/lixi.js` | Bao lì xì và thẻ lộc |
-| `src/drum.webp` | Trống đồng sau số tiền, thu nhỏ từ `Vector Trong Dong Drum.png` |
+| `src/assets/drum.webp` | Trống đồng sau số tiền |
 | `src/sfx.js` | Âm thanh tổng hợp |
 | `src/wishes.js` | Câu chúc |
-| `Smooch-Regular.ttf` | Font tựa đề Hái Lộc |
-| `floraphonic-you-win-sequence-3.mp3` | Nhạc khi mở trúng giải lớn nhất |
-| `UTM-ThuPhap.ttf` | Font dòng chúc mừng năm mới, không có chữ số |
+| `src/assets/Smooch-Regular.ttf` | Font tựa đề Hái Lộc |
+| `src/assets/floraphonic-you-win-sequence-3.mp3` | Nhạc khi mở trúng giải lớn nhất |
+| `src/assets/UTM-ThuPhap.ttf` | Font dòng chúc mừng năm mới, không có chữ số |
 
-Font Charm, Be Vietnam Pro và Smooch (`Smooch-OFL.txt`): giấy phép SIL Open Font License 1.1.
+Font Charm, Be Vietnam Pro và Smooch (`src/assets/Smooch-OFL.txt`): giấy phép SIL Open Font License 1.1.
 UTM ThuPhap: file font ghi "Free for everyone" (tác giả Michael Dinh Kien).
 
 Trên màn hình cảm ứng, hai nút góc phải được ẩn: chạm liền 2 lần vào chỗ trống để đổi ngày đêm, 3 lần để bật tắt âm thanh.

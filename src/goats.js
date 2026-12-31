@@ -355,7 +355,7 @@ const HERD = [
 const cache = {}
 let hide
 /* Một con dê có xương; trả về lưới và bảng xương theo tên. far: bản ít lông cho dê đứng xa */
-export function createGoat(look, kid, far) {
+function createGoat(look, kid, far) {
   hide ??= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, emissive: 0x20202c, emissiveIntensity: 0.5 })
   const geo = (cache[`${look}${kid ? 'k' : ''}${far ? 'f' : ''}`] ??= sculpt({ ...COATS[look], kid, far }))
   const mesh = new THREE.SkinnedMesh(geo, hide), rig = {}
@@ -372,7 +372,7 @@ export function createGoat(look, kid, far) {
 }
 
 /* Tạo dáng: down là mức cúi gặm cỏ, stride là mức đang bước, hop là tiến độ cú nhảy, rest là mức nằm xuống, doze là mức ngủ gục */
-export function poseGoat(rig, { t, p, down, stride, step, hop, rest = 0, doze = 0 }) {
+function poseGoat(rig, { t, p, down, stride, step, hop, rest = 0, doze = 0 }) {
   const air = Math.sin(hop * Math.PI), breath = Math.sin(t * 1.7 + p), chew = Math.sin(t * 6.5 + p)
   rig.body.position.y = 0.75 + air * 0.5 + Math.abs(Math.sin(step)) * 0.018 * stride - down * 0.012
   rig.body.rotation.set(Math.sin(step) * 0.025 * stride, 0, Math.sin(hop * Math.PI * 2) * 0.25 - down * 0.045)

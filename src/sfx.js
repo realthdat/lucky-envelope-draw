@@ -1,4 +1,4 @@
-import winUrl from '../floraphonic-you-win-sequence-3.mp3'
+import winUrl from './assets/floraphonic-you-win-sequence-3.mp3'
 
 let ac, out, win, on = true
 

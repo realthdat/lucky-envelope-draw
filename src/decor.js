@@ -6,7 +6,7 @@ const { smoothstep } = THREE.MathUtils
 const RED = '#c4161c', GOLD = '#f0b437', DEEP = '#8f0d13'
 
 /* Tô một màu cho khối và bỏ phần thừa để gộp được với khối khác */
-export function paint(geo, color) {
+function paint(geo, color) {
   const g = geo.index ? geo.toNonIndexed() : geo, c = new THREE.Color(color), n = g.attributes.position.count
   g.deleteAttribute('uv')
   g.computeVertexNormals()

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { canvasTexture } from './scene.js'
-import drumUrl from './drum.webp'
+import drumUrl from './assets/drum.webp'
 
 export const W = 0.62, H = 0.96
 const WORDS = ['Lộc', 'Phúc', 'Thọ', 'An', 'Tài', 'Hỷ']

@@ -5,7 +5,7 @@ const W = 1480, H = 960
 const RED = '#f00', DARK = '#0f0'
 
 /* Vẽ biểu tượng 2027, số 2 đầu là con dê. Kênh đỏ là nét chính, kênh lục là nét phụ */
-export function drawEmblem(c) {
+function drawEmblem(c) {
   /* Nét cọ: đường cong qua các điểm [x, y, bề rộng], hai đầu vuốt nhọn, có viền hở tách khỏi nét bên dưới */
   const brush = (color, points, gap = 9) => {
     const line = new THREE.CatmullRomCurve3(points.map(([x, y, w]) => new THREE.Vector3(x, y, w)), false, 'centripetal')

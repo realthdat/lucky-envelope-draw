@@ -1,5 +1,5 @@
-@font-face { font-family: 'UTM ThuPhap'; src: url('../UTM-ThuPhap.ttf'); }
-@font-face { font-family: Smooch; src: url('../Smooch-Regular.ttf'); }
+@font-face { font-family: 'UTM ThuPhap'; src: url('./assets/UTM-ThuPhap.ttf'); }
+@font-face { font-family: Smooch; src: url('./assets/Smooch-Regular.ttf'); }
 
 :root {
   --night: #0a1230;
