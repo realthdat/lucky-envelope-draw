@@ -1,5 +1,7 @@
 # Hái Lộc 3D
 
+Chơi thử: https://realthdat.github.io/lucky-envelope-draw/
+
 Bản mẫu bốc thăm Tết: chạm vào bao lì xì trên cây đào để mở lộc.
 Đêm là cây đào, ngày là cây mai; nút góc phải đổi qua lại và máy nhớ lựa chọn.
 
