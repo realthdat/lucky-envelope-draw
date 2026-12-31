@@ -1,0 +1,178 @@
+@font-face { font-family: 'UTM ThuPhap'; src: url('../UTM-ThuPhap.ttf'); }
+@font-face { font-family: Smooch; src: url('../Smooch-Regular.ttf'); }
+
+:root {
+  --night: #0a1230;
+  --cream: #fff1d6;
+  --gold: #f0c25a;
+  --red: #a81219;
+}
+
+body {
+  --ink: var(--cream);
+  --title: var(--gold);
+  --plate: rgb(10 18 48 / .72);
+  --title-edge: 0 2px 0 #7a4a10, 0 6px 28px rgb(0 0 0 / .5);
+}
+body.day {
+  --ink: #35100e;
+  --title: var(--red);
+  --plate: rgb(255 246 226 / .86);
+  --title-edge: 0 2px 0 #ffe9b8, 0 4px 24px rgb(255 246 222 / .8);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; overflow: hidden; background: var(--night); }
+body { color: var(--cream); font: 400 1.0625rem/1.55 'Be Vietnam Pro', sans-serif; }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
+
+#intro {
+  position: fixed;
+  left: clamp(1.5rem, 6vw, 6rem);
+  bottom: clamp(1rem, 7vh, 4.5rem);
+  width: max-content;
+  pointer-events: none;
+  color: var(--ink);
+  transition: opacity .5s, visibility .5s, color .9s;
+}
+.picking #intro { opacity: 0; visibility: hidden; }
+
+h1 {
+  font: clamp(4.5rem, 9vw, 8.5rem)/1 Smooch, cursive;
+  white-space: nowrap;
+  color: var(--title);
+  text-shadow: var(--title-edge);
+  transition: color .9s, text-shadow .9s;
+  margin-bottom: .75rem;
+}
+
+/* Nút hái lộc: bao lì xì vơi dần theo số bao còn trên cành (--hp từ 1 về 0), vòng ngoài mỗi khấc là một bao */
+#pick {
+  display: block;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  margin: 1.25rem auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--plate);
+  box-shadow: 0 .375rem 1.5rem rgb(0 0 0 / .28);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background .9s, transform .2s;
+}
+#pick:hover { transform: scale(1.06); }
+#pick:active { transform: scale(.96); }
+#pick svg { display: block; width: 100%; fill: none; }
+#pick .track, #pick .ring { stroke-width: 4; transform: rotate(-90deg); transform-origin: 50px 50px; transition: stroke .9s; }
+#pick .track { stroke: var(--ink); opacity: .2; stroke-dasharray: .8 .2; }
+#pick .ring { stroke: var(--title); }
+#pick .empty { fill: var(--ink); opacity: .13; }
+#pick .edge { stroke: var(--title); stroke-width: 1.8; transition: stroke .9s; }
+#pick .again { stroke: var(--title); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50px 50px; opacity: 0; transform: rotate(-120deg); }
+#pick .bag, #pick .again { transition: opacity .4s, transform .6s, stroke .9s; }
+#pick .bag { transform-origin: 50px 50px; }
+#pick.is-empty .bag { opacity: 0; transform: scale(.6); }
+#pick.is-empty .again { opacity: 1; transform: none; }
+#pick.is-empty:hover .again { transform: rotate(60deg); }
+#level path { transform: translateY(calc(76px - 59px * var(--hp, 1))); transition: transform 1s cubic-bezier(.3, 1.4, .5, 1); }
+:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+#result {
+  position: fixed;
+  inset: auto 1.25rem max(2rem, 5vh);
+  text-align: center;
+  animation: rise .5s ease-out;
+}
+#wish { max-width: 34rem; margin: auto; font: 400 clamp(1.375rem, 2.6vw, 1.875rem)/1.4 'Charm', cursive; text-wrap: balance; text-shadow: 0 1px 10px var(--night); }
+/* Nút ẩn, chỉ dành cho bàn phím và trình đọc màn hình; người chơi chạm vào bất kỳ đâu */
+#next { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+@keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
+
+/* Dòng bản quyền nhỏ ở góc dưới; ẩn khi đang mở bao */
+#credit {
+  position: fixed;
+  right: 1rem;
+  bottom: max(.5rem, env(safe-area-inset-bottom));
+  color: var(--ink);
+  font-size: .75rem;
+  line-height: 1.2;
+  text-shadow: 0 0 6px var(--plate), 0 0 3px var(--plate);
+  pointer-events: none;
+  transition: opacity .5s, color .9s;
+}
+.picking #credit { opacity: 0; }
+
+/* Bóng lời thoại của gia đình đi chúc Tết */
+#speech {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: max-content;
+  max-width: 15rem;
+  padding: .5rem .875rem .5625rem;
+  border-radius: 1rem;
+  background: #fff8e8;
+  color: #5a1512;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 10px rgb(10 18 48 / .35));
+  animation: speak .3s ease-out;
+}
+#speech::after { content: ''; position: absolute; left: var(--tail); top: calc(100% - 1px); margin-left: -.5rem; border: .5rem solid transparent; border-top: var(--reach) solid #fff8e8; border-bottom: 0; }
+@keyframes speak { from { opacity: 0; } }
+/* Chỉ hiện lời thoại trên máy tính; điện thoại và máy tính bảng thì ẩn để khỏi che cảnh */
+@media (max-width: 1099px), (max-aspect-ratio: 6/5), (hover: none), (pointer: coarse) { #speech { display: none; } }
+
+/* Hai dải đen kiểu phim, khép lại trong cảnh dê vàng */
+body::before, body::after { content: ''; position: fixed; inset: 0 0 auto; height: 11vh; z-index: 2; background: #000; pointer-events: none; transform: translateY(-101%); transition: transform .5s ease-in-out; }
+body::after { inset: auto 0 0; transform: translateY(101%); }
+.cinema::before, .cinema::after { transform: none; }
+.cinema .tools { visibility: hidden; }
+
+.tools { position: fixed; top: max(1rem, env(safe-area-inset-top)); right: 1rem; display: flex; }
+.tool {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+  transition: color .9s;
+}
+.tool:hover svg { transform: scale(1.15); }
+.tool svg { width: 1.625rem; transition: transform .2s; filter: drop-shadow(0 0 5px rgb(10 18 48 / .7)); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tool:not(.is-on) .on, .tool.is-on .off { display: none; }
+.day .tool { color: #35100e; }
+.day .tool svg { filter: drop-shadow(0 0 5px rgb(255 246 226 / .9)); }
+/* Màn hình cảm ứng: ẩn nút, dùng chạm 2 và 3 lần; trình đọc màn hình và bàn phím vẫn tới được nút */
+@media (hover: none) and (pointer: coarse) {
+  .tools:not(:focus-within) { opacity: 0; pointer-events: none; }
+}
+
+@media (max-aspect-ratio: 6/5) {
+  #intro { inset: auto 0 0; width: auto; padding: 3.5rem 1.25rem max(2.25rem, 4vh); text-align: center; }
+  #credit { right: 0; left: 0; text-align: center; }
+  h1 { font-size: clamp(4.5rem, 21vw, 7.5rem); margin-bottom: .25rem; }
+  #pick { margin: .75rem auto 0; }
+}
+
+/* Điện thoại nằm ngang: thu gọn phần chữ để nhường chỗ cho dòng chúc mừng và 2027 */
+@media (min-aspect-ratio: 6/5) and (max-height: 520px) {
+  h1 { font-size: 3.5rem; margin-bottom: 0; }
+  #pick { width: 4.75rem; margin-top: .5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #result, #speech { animation: none; }
+  #pick * { transition: none !important; }
+}

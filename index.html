@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1230">
+  <title>Hái Lộc may mắn 2027</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='3' width='40' height='58' rx='5' fill='%23d01c22' stroke='%23f0c25a' stroke-width='2.5'/%3E%3Cpath d='M13.5 8q0-3.5 3.5-3.5h30q3.5 0 3.5 3.5v6Q32 34 13.5 14Z' fill='%23a81219'/%3E%3Cpath d='M13 14Q32 34 51 14' fill='none' stroke='%23f0c25a' stroke-width='2.5'/%3E%3Cg fill='%23ffd772'%3E%3Ccircle cx='32' cy='32.6' r='4.2'/%3E%3Ccircle cx='37.1' cy='36.3' r='4.2'/%3E%3Ccircle cx='35.2' cy='42.4' r='4.2'/%3E%3Ccircle cx='28.8' cy='42.4' r='4.2'/%3E%3Ccircle cx='26.9' cy='36.3' r='4.2'/%3E%3C/g%3E%3Ccircle cx='32' cy='38' r='2.8' fill='%23a81219'/%3E%3C/svg%3E">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <main id="intro">
+    <h1>Hái Lộc</h1>
+    <button id="pick">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <clipPath id="level"><path d="M-20 0q10-3.5 20 0t20 0 20 0 20 0 20 0 20 0 20 0V80H-20Z"/></clipPath>
+        <circle class="track" cx="50" cy="50" r="45" pathLength="12"/>
+        <circle class="ring" cx="50" cy="50" r="45" pathLength="12"/>
+        <g class="bag">
+          <rect class="empty" x="31" y="21" width="38" height="58" rx="4"/>
+          <g clip-path="url(#level)">
+            <rect x="31" y="21" width="38" height="58" rx="4" fill="#d01c22"/>
+            <path d="M31 25a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v5Q50 50 31 30Z" fill="#b01218"/>
+            <path d="M31 30Q50 50 69 30M36 73h28" fill="none" stroke="#f0c25a" stroke-width="1.6"/>
+            <g fill="#ffd772"><circle cx="50" cy="48.4" r="3.4"/><circle cx="54.4" cy="51.6" r="3.4"/><circle cx="52.7" cy="56.7" r="3.4"/><circle cx="47.3" cy="56.7" r="3.4"/><circle cx="45.6" cy="51.6" r="3.4"/></g>
+            <circle cx="50" cy="53" r="2.3" fill="#b01218"/>
+          </g>
+          <rect class="edge" x="31" y="21" width="38" height="58" rx="4"/>
+        </g>
+        <path class="again" d="M69.5 41.5A21.5 21.5 0 1 0 71.5 52M70.5 28v14h-14"/>
+      </svg>
+    </button>
+  </main>
+
+  <small id="credit">Copyright © by DatDev</small>
+
+  <p id="speech" role="status" hidden></p>
+
+  <section id="result" aria-live="polite" hidden>
+    <p id="wish"></p>
+    <button id="next">Tiếp tục</button>
+  </section>
+
+  <div class="tools">
+    <button id="theme" class="tool">
+      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg>
+    </button>
+    <button id="sound" class="tool">
+      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
