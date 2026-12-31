@@ -38,3 +38,12 @@ UTM ThuPhap: file font ghi "Free for everyone" (tác giả Michael Dinh Kien).
 Trên màn hình cảm ứng, hai nút góc phải được ẩn: chạm liền 2 lần vào chỗ trống để đổi ngày đêm, 3 lần để bật tắt âm thanh.
 
 Giải lớn nhất có cảnh dê vàng riêng. Để xem ngay khi chạy `npm run dev`, thêm `#giai-lon` vào cuối địa chỉ trang rồi hái bao đầu tiên.
+
+## Giấy phép / License
+
+**Tiếng Việt.** Mã nguồn được chia sẻ như một món quà đầu xuân: bạn cứ tự nhiên xem, học hỏi và chỉnh sửa cho mục đích cá nhân, chỉ cần giữ nguyên thông báo bản quyền và ghi nhận tác giả gốc. Nghiêm cấm sử dụng cho mục đích thương mại dưới mọi hình thức khi chưa được tác giả đồng ý bằng văn bản. Để xin phép, vui lòng liên hệ: thanhxdat@gmail.com.
+
+**English.** This source code is shared as a New Year's gift: feel free to explore it, learn from it and modify it for personal purposes, as long as you keep the copyright notice and credit the original author. Commercial use in any form is strictly prohibited without the author's prior written consent. For permission, please contact: thanhxdat@gmail.com.
+
+Toàn văn / Full text: [LICENSE](LICENSE). Copyright (c) 2026 DatDev.
+Phông chữ, âm nhạc, hình ảnh và thư viện của bên thứ ba tuân theo giấy phép riêng. / Third-party fonts, music, images and libraries keep their own licenses.
